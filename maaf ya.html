@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maafin Aku Ya Sayang?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff5fa2, #ff8ccf, #ffb3d9);
+      background-size: 300% 300%;
+      animation: bg 8s ease infinite;
+      padding: 20px;
+    }
+
+    @keyframes bg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 24px 20px 28px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .bar {
+      background: #ffe0ef;
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #b0005a;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    button:active {
+      transform: scale(0.96);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff2f7d, #ff6fa3);
+      color: #fff;
+    }
+
+    .no {
+      background: #999;
+      color: #eee;
+      position: relative;
+      cursor: not-allowed;
+      overflow: hidden;
+    }
+
+    /* efek tombol retak/patah */
+    .no::before,
+    .no::after {
+      content: "";
+      position: absolute;
+      width: 140%;
+      height: 2px;
+      background: rgba(255,255,255,0.8);
+      top: 50%;
+      left: -20%;
+      transform: rotate(-12deg);
+    }
+
+    .no::after {
+      top: 60%;
+      transform: rotate(15deg);
+    }
+
+    .no span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .no .crack {
+      position: absolute;
+      width: 2px;
+      height: 120%;
+      background: rgba(255,255,255,0.7);
+      left: 50%;
+      top: -10%;
+      transform: rotate(20deg);
+    }
+
+    .footer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="bar" id="barText">maafin aku ya sayang?</div>
+
+    <div class="buttons">
+      <button class="yes" id="yesBtn">Dimaafin</button>
+
+      <button class="no" id="noBtn" disabled>
+        <span>Gak Dimaafin</span>
+        <div class="crack"></div>
+      </button>
+    </div>
+
+    <div class="footer">Valentine mode 💖</div>
+  </div>
+
+  <script>
+    const bar = document.getElementById("barText");
+    const yesBtn = document.getElementById("yesBtn");
+
+    const defaultText = "maafin aku ya sayang?";
+    const successText = "terimakasih sengg, semoga kedepan nya kita bakal jadi lebih baik, love you !!";
+    const brokenText = "MAAF TOMBOL RUSAK, COBA LAGI";
+
+    let resetTimeout = null;
+
+    yesBtn.addEventListener("click", () => {
+      clearTimeout(resetTimeout);
+      bar.textContent = successText;
+      bar.style.background = "#e0fff0";
+      bar.style.color = "#007a4d";
+    });
+
+    // walaupun tombol "GAK DIMAAFIN" disabled, kita simulasikan error kalau disentuh (buat jahat)
+    document.getElementById("noBtn").addEventListener("click", () => {
+      clearTimeout(resetTimeout);
+      bar.textContent = brokenText;
+      bar.style.background = "#333";
+      bar.style.color = "#fff";
+
+      resetTimeout = setTimeout(() => {
+        bar.textContent = defaultText;
+        bar.style.background = "#ffe0ef";
+        bar.style.color = "#b0005a";
+      }, 5000);
+    });
+
+    // trik tambahan: klik area card di dekat tombol NO juga bisa munculin pesan rusak 😈
+    document.querySelector(".card").addEventListener("click", (e) => {
+      if (e.target.classList.contains("no") || e.target.closest(".no")) {
+        clearTimeout(resetTimeout);
+        bar.textContent = brokenText;
+        bar.style.background = "#333";
+        bar.style.color = "#fff";
+
+        resetTimeout = setTimeout(() => {
+          bar.textContent = defaultText;
+          bar.style.background = "#ffe0ef";
+          bar.style.color = "#b0005a";
+        }, 5000);
+      }
+    });
+  </script>
+</body>
+</html>
